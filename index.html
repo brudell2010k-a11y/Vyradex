@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17251d">
+<title>VYRADEX — Enciclopedia de Vyraltheon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Text:wght@400;600;700&display=swap');
+:root{--forest:#17251d;--forest2:#26392b;--gold:#c5a45b;--gold2:#ead69b;--paper:#eadbb7;--ink:#34291c;--muted:#76674d;--line:#b99b60}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#111a14;color:var(--ink);font-family:'Crimson Text',Georgia,serif}
+.page{max-width:1180px;margin:auto;background:var(--paper);min-height:100vh;box-shadow:0 0 55px #0009;position:relative}
+.page:before{content:"";position:absolute;inset:12px;border:1px solid #a98b50;pointer-events:none;z-index:2}
+header{background:linear-gradient(135deg,#142219,#2b3c2c);color:var(--gold2);padding:30px 6% 22px;text-align:center;border-bottom:5px double var(--gold)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Cinzel,serif;color:#cbb77f}
+.brand{font:800 clamp(34px,7vw,66px) Cinzel,serif;letter-spacing:.12em;margin:8px 0 2px;text-shadow:0 3px 0 #0008}
+.subtitle{font:600 15px Cinzel,serif;letter-spacing:.16em}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:23px}
+nav a{color:#f1dfaa;text-decoration:none;font:600 12px Cinzel,serif;letter-spacing:.08em;padding:9px 14px;border:1px solid #a88d51;background:#ffffff08}
+nav a:hover{background:#c5a45b;color:#17251d}
+main{padding:36px 6% 60px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:25px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font:700 11px Cinzel,serif;letter-spacing:.2em;color:#80652e;text-transform:uppercase}
+h1,h2,h3{font-family:Cinzel,serif}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:12px 0}
+.hero p{font-size:20px;line-height:1.5;color:#574832;max-width:600px}
+.seal{min-height:235px;border:2px solid var(--line);outline:1px solid #a98b50;outline-offset:6px;display:grid;place-items:center;background:radial-gradient(circle,#f4e8c9,#cdb987);text-align:center;padding:20px}
+.seal-mark{font-size:80px;color:#314331;line-height:1}
+.seal small{font:11px Cinzel,serif;letter-spacing:.2em;color:#65512c}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.section-head h2{font-size:25px;margin:0}.section-head p{margin:0;color:var(--muted);font-style:italic}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+input,select{font:16px 'Crimson Text',serif;background:#f6edda;border:1px solid #ad925b;padding:11px 13px;color:var(--ink);min-width:190px}
+input{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#f3e7ca;border:1px solid #b59a62;padding:10px;box-shadow:3px 4px 0 #9b8150;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:5px 8px 0 #9b8150}
+.art{height:190px;background:linear-gradient(145deg,#354b39,#17251d);display:grid;place-items:center;color:#e6cf91;position:relative;overflow:hidden;border:1px solid #927844}
+.art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #c5a45b66;border-radius:50%}
+.art .symbol{font-size:76px;filter:drop-shadow(0 5px 4px #0008)}
+.art .placeholder{font:11px Cinzel,serif;letter-spacing:.12em;position:absolute;bottom:12px;color:#ead69b}
+.card-meta{display:flex;justify-content:space-between;gap:8px;margin:12px 2px 4px;font:11px Cinzel,serif;color:#80652e}
+.card h3{font-size:21px;margin:5px 2px}.card p{margin:4px 2px 10px;font-size:16px;color:#65543b}
+.tag{display:inline-block;border:1px solid #a88d51;padding:3px 8px;font:10px Cinzel,serif;text-transform:uppercase;letter-spacing:.08em}
+.empty{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed #a88d51;color:#6b5a3d}
+.about{margin-top:44px;background:#26392b;color:#eadbb7;padding:25px;border:4px double var(--gold);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about h2{color:var(--gold2);margin-top:0}.about p{font-size:18px;line-height:1.5}
+footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px Cinzel,serif;letter-spacing:.14em}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.modal-box{max-width:680px;width:100%;max-height:90vh;overflow:auto;background:var(--paper);border:5px double var(--gold);padding:24px;position:relative}
+.close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--ink)}
+.modal-art{height:220px;background:linear-gradient(145deg,#354b39,#17251d);display:grid;place-items:center;color:#ead69b;font-size:85px;margin:12px 0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.detail{border-bottom:1px solid #b99b60;padding:7px}.detail b{font:11px Cinzel,serif;color:#80652e;display:block}
+.note{font-size:14px;color:#76674d;font-style:italic}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.seal{min-height:170px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:25px 7% 45px}.grid{grid-template-columns:1fr}.art{height:210px}.section-head{display:block}.section-head p{margin-top:5px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="eyebrow">Archivo naturalista · Reino de Vyraltheon</div>
+  <div class="brand">VYRADEX</div>
+  <div class="subtitle">ENCICLOPEDIA DE CRIATURAS</div>
+  <nav>
+    <a href="#inicio">INICIO</a><a href="#catalogo">ENCICLOPEDIA</a><a href="#sobre">SOBRE VYRALTHEON</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div>
+      <div class="kicker">Tomo I · Registro de especies</div>
+      <h1>Un mundo por descubrir.</h1>
+      <p>Un archivo de las criaturas que habitan Vyraltheon. Explora sus elementos, descubre sus habilidades y sigue el rastro de sus evoluciones.</p>
+      <a href="#catalogo" style="display:inline-block;background:#26392b;color:#f0dfaa;padding:12px 18px;text-decoration:none;font:12px Cinzel,serif;letter-spacing:.1em;border:1px solid #b99b60">ABRIR LA ENCICLOPEDIA</a>
+    </div>
+    <div class="seal"><div><div class="seal-mark">♜</div><small>VYRALTHEON<br>ARCHIVO OFICIAL</small></div></div>
+  </section>
+
+  <section id="catalogo">
+    <div class="section-head"><h2>Registro de criaturas</h2><p id="count">2 registros conocidos</p></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar por nombre o número..." aria-label="Buscar criaturas">
+      <select id="element" aria-label="Filtrar por elemento">
+        <option value="">Todos los elementos</option><option>Fuego</option><option>Agua</option><option>Tierra</option><option>Aire</option><option>Rayo</option><option>Planta</option><option>Sombra</option>
+      </select>
+    </div>
+    <div class="grid" id="creatureGrid"></div>
+  </section>
+
+  <section class="about" id="sobre">
+    <div><h2>El propósito del archivo</h2><p>La Vyradex reúne información sobre cada especie descubierta: su aspecto, entorno, comportamiento y capacidades.</p></div>
+    <div><h2>Cómo leer los registros</h2><p>Cada criatura recibe un número único. Los datos podrán ampliarse a medida que se descubran nuevas especies de Vyraltheon.</p></div>
+  </section>
+</main>
+<footer>VYRADEX · ENCICLOPEDIA OFICIAL DE VYRALTHEON</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal-box">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="kicker" id="modalNumber"></div>
+    <h2 id="modalName"></h2>
+    <div class="modal-art" id="modalArt">✧</div>
+    <p id="modalDescription"></p>
+    <div class="details" id="modalDetails"></div>
+    <p class="note">Registro provisional: los datos se podrán completar y modificar cuando se establezca la información oficial de esta criatura.</p>
+  </div>
+</div>
+<script>
+const creatures = [
+ {number:"001",name:"Pyronix",element:"Fuego",kind:"Criatura dracónica",description:"Una criatura vinculada al elemento fuego. Este es el primer registro de la Vyradex.",symbol:"🔥",height:"Por definir",weight:"Por definir",habitat:"Por definir",evolution:"Pyrodrakon",ability:"Por definir",image:""},
+ {number:"002",name:"Pyrodrakon",element:"Fuego",kind:"Dragón",description:"La evolución de Pyronix. Una criatura de aspecto dracónico cuyo diseño y capacidades formarán parte de este registro.",symbol:"🐉",height:"Por definir",weight:"Por definir",habitat:"Por definir",evolution:"Evolución de Pyronix",ability:"Por definir",image:""}
+];
+const grid=document.getElementById('creatureGrid'),search=document.getElementById('search'),element=document.getElementById('element');
+function render(){
+ const q=search.value.toLowerCase().trim(),e=element.value;
+ const list=creatures.filter(c=>(c.name.toLowerCase().includes(q)||c.number.includes(q))&&(!e||c.element===e));
+ document.getElementById('count').textContent=list.length+" registro"+(list.length===1?"":"s")+" encontrados";
+ grid.innerHTML=list.length?list.map(c=>`<article class="card" tabindex="0" role="button" data-id="${c.number}" aria-label="Abrir ficha de ${c.name}">
+ <div class="art">${c.image?`<img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:contain">`:`<span class="symbol">${c.symbol}</span><span class="placeholder">ILUSTRACIÓN PENDIENTE</span>`}</div>
+ <div class="card-meta"><span>N.º ${c.number}</span><span class="tag">${c.element}</span></div><h3>${c.name}</h3><p>${c.kind}</p></article>`).join(''):'<div class="empty">No se encontraron criaturas con esa búsqueda.</div>';
+ grid.querySelectorAll('.card').forEach(card=>{const open=()=>showCreature(card.dataset.id);card.addEventListener('click',open);card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}})});
+}
+function showCreature(id){
+ const c=creatures.find(x=>x.number===id);if(!c)return;
+ document.getElementById('modalNumber').textContent="REGISTRO N.º "+c.number+" · "+c.element.toUpperCase();
+ document.getElementById('modalName').textContent=c.name;
+ document.getElementById('modalArt').innerHTML=c.image?`<img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:contain">`:c.symbol;
+ document.getElementById('modalDescription').textContent=c.description;
+ const rows=[["Especie",c.kind],["Elemento",c.element],["Altura",c.height],["Peso",c.weight],["Hábitat",c.habitat],["Habilidad",c.ability],["Evolución",c.evolution]];
+ document.getElementById('modalDetails').innerHTML=rows.map(([k,v])=>`<div class="detail"><b>${k}</b>${v}</div>`).join('');
+ document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+search.addEventListener('input',render);element.addEventListener('change',render);
+document.getElementById('close').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
+</body>
+</html>
