@@ -36,8 +36,8 @@ input{flex:1}
 .card:hover{transform:translateY(-4px);box-shadow:5px 8px 0 #9b8150}
 .art{height:190px;background:linear-gradient(145deg,#354b39,#17251d);display:grid;place-items:center;color:#e6cf91;position:relative;overflow:hidden;border:1px solid #927844}
 .art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #c5a45b66;border-radius:50%}
+.art img{position:relative;width:100%;height:100%;object-fit:contain}
 .art .symbol{font-size:76px;filter:drop-shadow(0 5px 4px #0008)}
-.art .placeholder{font:11px Cinzel,serif;letter-spacing:.12em;position:absolute;bottom:12px;color:#ead69b}
 .card-meta{display:flex;justify-content:space-between;gap:8px;margin:12px 2px 4px;font:11px Cinzel,serif;color:#80652e}
 .card h3{font-size:21px;margin:5px 2px}.card p{margin:4px 2px 10px;font-size:16px;color:#65543b}
 .tag{display:inline-block;border:1px solid #a88d51;padding:3px 8px;font:10px Cinzel,serif;text-transform:uppercase;letter-spacing:.08em}
@@ -48,11 +48,12 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}.modal-box{max-width:680px;width:100%;max-height:90vh;overflow:auto;background:var(--paper);border:5px double var(--gold);padding:24px;position:relative}
 .close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--ink)}
-.modal-art{height:220px;background:linear-gradient(145deg,#354b39,#17251d);display:grid;place-items:center;color:#ead69b;font-size:85px;margin:12px 0}
+.modal-art{height:240px;background:linear-gradient(145deg,#354b39,#17251d);display:grid;place-items:center;color:#ead69b;font-size:85px;margin:12px 0}
+.modal-art img{width:100%;height:100%;object-fit:contain}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.detail{border-bottom:1px solid #b99b60;padding:7px}.detail b{font:11px Cinzel,serif;color:#80652e;display:block}
 .note{font-size:14px;color:#76674d;font-style:italic}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.seal{min-height:170px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
-@media(max-width:480px){main{padding:25px 7% 45px}.grid{grid-template-columns:1fr}.art{height:210px}.section-head{display:block}.section-head p{margin-top:5px}}
+@media(max-width:480px){main{padding:25px 7% 45px}.grid{grid-template-columns:1fr}.art{height:210px}.section-head{display:block}.section-head p{margin-top:5px}.details{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -61,9 +62,7 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
   <div class="eyebrow">Archivo naturalista · Reino de Vyraltheon</div>
   <div class="brand">VYRADEX</div>
   <div class="subtitle">ENCICLOPEDIA DE CRIATURAS</div>
-  <nav>
-    <a href="#inicio">INICIO</a><a href="#catalogo">ENCICLOPEDIA</a><a href="#sobre">SOBRE VYRALTHEON</a>
-  </nav>
+  <nav><a href="#inicio">INICIO</a><a href="#catalogo">ENCICLOPEDIA</a><a href="#sobre">SOBRE VYRALTHEON</a></nav>
 </header>
 <main>
   <section class="hero" id="inicio">
@@ -75,18 +74,16 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
     </div>
     <div class="seal"><div><div class="seal-mark">♜</div><small>VYRALTHEON<br>ARCHIVO OFICIAL</small></div></div>
   </section>
-
   <section id="catalogo">
-    <div class="section-head"><h2>Registro de criaturas</h2><p id="count">7 registros conocidos</p></div>
+    <div class="section-head"><h2>Registro de criaturas</h2><p id="count">9 registros conocidos</p></div>
     <div class="controls">
       <input id="search" type="search" placeholder="Buscar por nombre o número..." aria-label="Buscar criaturas">
       <select id="element" aria-label="Filtrar por elemento">
-        <option value="">Todos los elementos</option><option>Fuego</option><option>Agua</option><option>Tierra</option><option>Aire</option><option>Rayo</option><option>Planta</option><option>Sombra</option>
+        <option value="">Todos los elementos</option><option>Fuego</option><option>Agua</option><option>Planta</option><option>Sombra</option>
       </select>
     </div>
     <div class="grid" id="creatureGrid"></div>
   </section>
-
   <section class="about" id="sobre">
     <div><h2>El propósito del archivo</h2><p>La Vyradex reúne información sobre cada especie descubierta: su aspecto, entorno, comportamiento y capacidades.</p></div>
     <div><h2>Cómo leer los registros</h2><p>Cada criatura recibe un número único. Los datos podrán ampliarse a medida que se descubran nuevas especies de Vyraltheon.</p></div>
@@ -94,7 +91,6 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
 </main>
 <footer>VYRADEX · ENCICLOPEDIA OFICIAL DE VYRALTHEON</footer>
 </div>
-
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
   <div class="modal-box">
     <button class="close" id="close" aria-label="Cerrar">×</button>
@@ -103,7 +99,7 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
     <div class="modal-art" id="modalArt">✧</div>
     <p id="modalDescription"></p>
     <div class="details" id="modalDetails"></div>
-    <p class="note">Registro provisional: los datos se podrán completar y modificar cuando se establezca la información oficial de esta criatura.</p>
+    <p class="note">Registro de la VYRADEX. Los datos podrán ampliarse a medida que se descubran nuevas especies.</p>
   </div>
 </div>
 <script>
@@ -114,15 +110,19 @@ const creatures = [
  {number:"004",name:"Hydrake",element:"Agua",kind:"Dragón acuático",description:"La segunda forma de Hydrion. Tiene cuatro patas, cuernos y aletas más desarrolladas que le dan mayor fuerza.",symbol:"🌊",height:"2,10 m",weight:"95 kg",habitat:"Costas rocosas, lagunas profundas y cuevas marinas.",evolution:"Hydrakon",ability:"Corriente Feroz: concentra agua en corrientes rápidas para impulsarse y defenderse.",image:"hydrake.png"},
  {number:"005",name:"Hydrakon",element:"Agua",kind:"Dragón marino",description:"La forma final de la familia acuática. Es un poderoso guardián de los abismos oceánicos.",symbol:"🐉",height:"4,00 m",weight:"320 kg",habitat:"Abismos oceánicos y cavernas submarinas.",evolution:"Forma final",ability:"Dominio Abisal: crea grandes corrientes y remolinos para controlar el movimiento del agua.",image:"hydrakon.png"},
  {number:"006",name:"Terravine",element:"Planta",kind:"Tortuga serpiente",description:"Una criatura de tipo Planta con cuerpo de tortuga y cabeza alargada de serpiente. Sus colmillos, caparazón de piedra y enredaderas la ayudan a proteger los bosques.",symbol:"🌿",height:"3,00 m",weight:"450 kg",habitat:"Bosques frondosos, pantanos y zonas rocosas cubiertas de vegetación.",evolution:"Terravex",ability:"Enredadera Rocosa: utiliza sus lianas para sujetar objetos y reforzar su defensa con pequeñas placas de piedra.",image:"terravine.png"},
- {number:"007",name:"Terravex",element:"Planta",kind:"Guardián de la Naturaleza",description:"La evolución final de Terravine. Una colosal tortuga serpiente cuyo caparazón de piedra está cubierto de enormes picos y enredaderas.",symbol:"🌳",height:"30,00 m",weight:"12.000 kg",habitat:"Bosques antiguos, montañas y ruinas cubiertas de vegetación.",evolution:"Forma final",ability:"Raíces Eternas: controla enormes enredaderas y puede crear barreras de piedra viva.",image:"terravex.png"}
+ {number:"007",name:"Terravex",element:"Planta",kind:"Guardián de la Naturaleza",description:"La evolución final de Terravine. Una colosal tortuga serpiente cuyo caparazón de piedra está cubierto de enormes picos y enredaderas.",symbol:"🌳",height:"30,00 m",weight:"12.000 kg",habitat:"Bosques antiguos, montañas y ruinas cubiertas de vegetación.",evolution:"Forma final",ability:"Raíces Eternas: controla enormes enredaderas y puede crear barreras de piedra viva.",image:"terravex.png"},
+ {number:"008",name:"Nyx",element:"Sombra",kind:"Lobo de las Sombras",description:"Un lobo misterioso capaz de ocultarse entre la oscuridad. Sus ojos violetas brillan cuando percibe movimiento en su territorio.",symbol:"🐺",height:"1,80 m",weight:"110 kg",habitat:"Bosques oscuros, cuevas y zonas sombrías.",evolution:"Nyxar",ability:"Sombra Vital: puede mezclarse con la oscuridad y ocultar su presencia.",image:"nyx.png"},
+ {number:"009",name:"Nyxar",element:"Sombra",kind:"Lobo Tricola de las Sombras",description:"La evolución de Nyx. Un enorme lobo de tres colas rodeadas de energía violeta, capaz de dominar la oscuridad que lo rodea.",symbol:"🐺",height:"2,90 m",weight:"420 kg",habitat:"Bosques oscuros, montañas y ruinas antiguas.",evolution:"Forma final",ability:"Tríada Umbría: concentra energía de sombra en sus tres colas.",image:"nyxar.png"}
 ];
-const grid=document.getElementById('creatureGrid'),search=document.getElementById('search'),element=document.getElementById('element');
+const grid=document.getElementById('creatureGrid');
+const search=document.getElementById('search');
+const element=document.getElementById('element');
 function render(){
  const q=search.value.toLowerCase().trim(),e=element.value;
  const list=creatures.filter(c=>(c.name.toLowerCase().includes(q)||c.number.includes(q))&&(!e||c.element===e));
  document.getElementById('count').textContent=list.length+" registro"+(list.length===1?"":"s")+" encontrados";
  grid.innerHTML=list.length?list.map(c=>`<article class="card" tabindex="0" role="button" data-id="${c.number}" aria-label="Abrir ficha de ${c.name}">
- <div class="art">${c.image?`<img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:contain">`:`<span class="symbol">${c.symbol}</span><span class="placeholder">ILUSTRACIÓN PENDIENTE</span>`}</div>
+ <div class="art"><img src="${c.image}" alt="${c.name}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;symbol&quot;>${c.symbol}</span>')"></div>
  <div class="card-meta"><span>N.º ${c.number}</span><span class="tag">${c.element}</span></div><h3>${c.name}</h3><p>${c.kind}</p></article>`).join(''):'<div class="empty">No se encontraron criaturas con esa búsqueda.</div>';
  grid.querySelectorAll('.card').forEach(card=>{const open=()=>showCreature(card.dataset.id);card.addEventListener('click',open);card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}})});
 }
@@ -130,7 +130,7 @@ function showCreature(id){
  const c=creatures.find(x=>x.number===id);if(!c)return;
  document.getElementById('modalNumber').textContent="REGISTRO N.º "+c.number+" · "+c.element.toUpperCase();
  document.getElementById('modalName').textContent=c.name;
- document.getElementById('modalArt').innerHTML=c.image?`<img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:contain">`:c.symbol;
+ document.getElementById('modalArt').innerHTML=`<img src="${c.image}" alt="${c.name}" onerror="this.parentElement.textContent='${c.symbol}'">`;
  document.getElementById('modalDescription').textContent=c.description;
  const rows=[["Especie",c.kind],["Elemento",c.element],["Altura",c.height],["Peso",c.weight],["Hábitat",c.habitat],["Habilidad",c.ability],["Evolución",c.evolution]];
  document.getElementById('modalDetails').innerHTML=rows.map(([k,v])=>`<div class="detail"><b>${k}</b>${v}</div>`).join('');
