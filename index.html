@@ -75,11 +75,11 @@ footer{text-align:center;background:#17251d;color:#d9c48d;padding:23px;font:11px
     <div class="seal"><div><div class="seal-mark">♜</div><small>VYRALTHEON<br>ARCHIVO OFICIAL</small></div></div>
   </section>
   <section id="catalogo">
-    <div class="section-head"><h2>Registro de criaturas</h2><p id="count">15 registros conocidos</p></div>
+    <div class="section-head"><h2>Registro de criaturas</h2><p id="count">17 registros conocidos</p></div>
     <div class="controls">
       <input id="search" type="search" placeholder="Buscar por nombre o número..." aria-label="Buscar criaturas">
       <select id="element" aria-label="Filtrar por elemento">
-        <option value="">Todos los elementos</option><option>Fuego</option><option>Agua</option><option>Tierra</option><option>Planta</option><option>Rayo</option><option>Sombra</option><option>Bicho</option>
+        <option value="">Todos los elementos</option><option>Fuego</option><option>Agua</option><option>Tierra</option><option>Planta</option><option>Rayo</option><option>Sombra</option><option>Bicho</option><option>Lucha</option>
       </select>
     </div>
     <div class="grid" id="creatureGrid"></div>
@@ -118,7 +118,9 @@ const creatures = [
  {number:"012",name:"Golem",element:"Tierra",kind:"Golem rocoso",description:"Una criatura de piedra formada por enormes bloques de roca gris. Los cristales rojos de su cuerpo almacenan energía, mientras que el musgo y las enredaderas verdes crecen entre sus placas minerales.",symbol:"🪨",height:"4,50 m",weight:"3.800 kg",habitat:"Montañas, cuevas profundas y antiguos yacimientos minerales.",evolution:"Golethar",ability:"Puño Sísmico: golpea el suelo y genera una onda sísmica. Armadura Mineral: endurece sus placas de roca. Cristal Carmesí: libera parte de la energía almacenada en sus cristales.",image:"golem_tierra.png"},
  {number:"013",name:"Golethar",element:"Tierra",kind:"Titán rocoso",description:"La evolución del Golem. Un coloso de doce metros cubierto de placas de piedra gris, enormes cristales rojos y vegetación verde. Su corazón carmesí concentra una fuerza capaz de sacudir las cordilleras.",symbol:"🌋",height:"12,00 m",weight:"28.000 kg",habitat:"Cordilleras antiguas, volcanes dormidos y cavernas monumentales.",evolution:"Forma final",ability:"Terremoto Titánico: provoca una poderosa onda sísmica. Corazón Carmesí: concentra y libera energía desde el cristal de su pecho. Dominio Rocoso: manipula las rocas cercanas para levantar defensas minerales.",image:"golethar.png"},
  {number:"014",name:"Skarvix",element:"Bicho",kind:"Araña acechadora",description:"Una araña rápida y astuta de cuerpo negro, morado y rojo. Sus ojos detectan hasta el más mínimo movimiento y utiliza su telaraña para atrapar a sus rivales.",symbol:"🕷️",height:"1,40 m",weight:"45 kg",habitat:"Bosques oscuros y cuevas.",evolution:"Skarvyth",ability:"Red Sombría: crea redes para atrapar rivales. Paso Fantasma: se mueve rápidamente para esquivar. Instinto Depredador: detecta movimientos cercanos.",image:"skarvix.png"},
- {number:"015",name:"Skarvyth",element:"Bicho",kind:"Araña colosal",description:"La evolución definitiva de Skarvix. Un coloso de dieciocho metros protegido por una armadura negra, morada y roja. Puede crear telarañas gigantes y moverse a velocidades sorprendentes.",symbol:"🕷️",height:"18,00 m",weight:"32.000 kg",habitat:"Ruinas antiguas y bosques oscuros.",evolution:"Forma final",ability:"Telaraña Dimensional: crea redes gigantes. Emboscada Carmesí: realiza movimientos rapidísimos. Dominio Arácnido: controla el terreno con sus telarañas.",image:"skarvyth.png"}
+ {number:"015",name:"Skarvyth",element:"Bicho",kind:"Araña colosal",description:"La evolución definitiva de Skarvix. Un coloso de dieciocho metros protegido por una armadura negra, morada y roja. Puede crear telarañas gigantes y moverse a velocidades sorprendentes.",symbol:"🕷️",height:"18,00 m",weight:"32.000 kg",habitat:"Ruinas antiguas y bosques oscuros.",evolution:"Forma final",ability:"Telaraña Dimensional: crea redes gigantes. Emboscada Carmesí: realiza movimientos rapidísimos. Dominio Arácnido: controla el terreno con sus telarañas.",image:"skarvyth.png"},
+ {number:"016",name:"Buldrax",element:"Lucha",kind:"Bulldog de Combate",description:"Un bulldog francés de cuerpo robusto y espíritu indomable. Es valiente, testarudo y protector. Su fuerza y sus poderosas patas lo convierten en un luchador formidable.",symbol:"🥊",height:"0,85 m",weight:"32 kg",habitat:"Montañas rocosas, cuevas y terrenos montañosos.",evolution:"Buldragon",ability:"Puño Demoledor: concentra su fuerza en un golpe potente. Coraje Férreo: resiste mejor los ataques. Embestida Brutal: carga con fuerza contra sus rivales.",attack:"75",defense:"85",speed:"65",strength:"90",image:"buldrax.png"},
+ {number:"017",name:"Buldragon",element:"Lucha",kind:"Bulldog Colosal",description:"La evolución de Buldrax. Una bestia luchadora gigantesca, cubierta de placas oscuras y rojas. Su presencia impone respeto y protege con ferocidad las montañas que considera su hogar.",symbol:"🐲",height:"4,50 m",weight:"850 kg",habitat:"Cordilleras, montañas gigantescas y antiguos campos de batalla.",evolution:"Forma final",ability:"Puño Cataclísmico: golpe de fuerza extraordinaria. Armadura Brutal: sus placas naturales protegen su cuerpo. Rugido Dominante: intimida a sus rivales. Impacto Colosal: concentra toda su fuerza en una embestida que genera ondas sísmicas.",attack:"145",defense:"130",speed:"85",strength:"160",image:"buldragon.png"}
 
 ];
 const grid=document.getElementById('creatureGrid');
@@ -140,6 +142,7 @@ function showCreature(id){
  document.getElementById('modalArt').innerHTML=`<img src="${c.image}" alt="${c.name}" onerror="this.parentElement.textContent='${c.symbol}'">`;
  document.getElementById('modalDescription').textContent=c.description;
  const rows=[["Especie",c.kind],["Elemento",c.element],["Altura",c.height],["Peso",c.weight],["Hábitat",c.habitat],["Habilidad",c.ability],["Evolución",c.evolution]];
+ if(c.attack) rows.push(["Ataque",c.attack],["Defensa",c.defense],["Velocidad",c.speed],["Fuerza",c.strength]);
  document.getElementById('modalDetails').innerHTML=rows.map(([k,v])=>`<div class="detail"><b>${k}</b>${v}</div>`).join('');
  document.getElementById('modal').classList.add('open');
 }
